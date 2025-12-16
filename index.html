@@ -23,6 +23,7 @@
             margin: 30px auto;
             box-shadow: 0 10px 40px rgba(0,0,0,0.2);
         }
+        .logo { text-align: center; font-size: 40px; margin-bottom: 5px; }
         h1 { text-align: center; font-size: 24px; color: #333; }
         .sub { text-align: center; color: #999; font-size: 13px; margin: 6px 0 24px; }
         input {
@@ -75,11 +76,16 @@
             cursor: pointer;
         }
         .tag:active { background: #e05a3a; color: white; }
+        .tag.special {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
     </style>
 </head>
 <body>
     <div class="card">
-        <h1>🎂 生日查询</h1>
+        <div class="logo" id="logo">🎂</div>
+        <h1>生日查询</h1>
         <p class="sub">点击名字或输入查询</p>
         
         <input type="text" id="inp" placeholder="输入名字">
@@ -97,6 +103,7 @@
                 <span class="tag" onclick="q('美p')">美p</span>
                 <span class="tag" onclick="q('奶t')">奶t</span>
                 <span class="tag" onclick="q('老t')">老t</span>
+                <span class="tag special" onclick="q('阿涅斯·瓦尔达')">阿涅斯·瓦尔达</span>
             </div>
         </div>
     </div>
@@ -106,19 +113,30 @@
             '炒t': '8月28日',
             '美p': '10月30日',
             '奶t': '1月17日',
-            '老t': '12月29日'
+            '老t': '12月29日',
+            '阿涅斯·瓦尔达': '5月30日'
         };
         
         function find() {
             var n = document.getElementById('inp').value.trim();
             var r = document.getElementById('res');
+            var logo = document.getElementById('logo');
+            
             if (!n) {
                 r.innerHTML = '<div class="icon">✏️</div><div class="msg">请输入名字</div>';
+                logo.textContent = '🎂';
                 return;
             }
             if (data[n]) {
-                r.innerHTML = '<div class="icon">🎉</div><div class="name">' + n + ' 的生日</div><div class="bday">' + data[n] + '</div>';
+                if (n === '阿涅斯·瓦尔达') {
+                    logo.textContent = '👩🎥';
+                    r.innerHTML = '<div class="icon">🎬</div><div class="name">' + n + ' 的生日</div><div class="bday">' + data[n] + '</div>';
+                } else {
+                    logo.textContent = '🎂';
+                    r.innerHTML = '<div class="icon">🎉</div><div class="name">' + n + ' 的生日</div><div class="bday">' + data[n] + '</div>';
+                }
             } else {
+                logo.textContent = '🎂';
                 r.innerHTML = '<div class="icon">😅</div><div class="msg">没找到「' + n + '」</div>';
             }
         }
